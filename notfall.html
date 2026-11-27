@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Notfall & Pannennummern - Wohnwagen</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f4f8;
+            color: #1e293b;
+            margin: 0;
+            padding: 16px;
+            line-height: 1.5;
+        }
+        .back-btn {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #1e3a8a;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 12px;
+        }
+        .header {
+            background: linear-gradient(135deg, #991b1b, #dc2626);
+            color: white;
+            padding: 18px 16px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+        .header p {
+            margin: 4px 0 0 0;
+            font-size: 14px;
+            opacity: 0.95;
+        }
+        .card {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+            margin-bottom: 16px;
+        }
+        .card h2 {
+            margin-top: 0;
+            font-size: 17px;
+            color: #991b1b;
+            border-bottom: 2px solid #fee2e2;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+        }
+        .call-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #dc2626;
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(220, 38, 38, 0.25);
+        }
+        .call-btn.secondary {
+            background-color: #1e3a8a;
+            box-shadow: 0 2px 4px rgba(30, 58, 138, 0.2);
+        }
+        .call-btn.green {
+            background-color: #15803d;
+            box-shadow: 0 2px 4px rgba(21, 128, 61, 0.2);
+        }
+        .call-btn:last-child {
+            margin-bottom: 0;
+        }
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+        .data-row:last-child {
+            border-bottom: none;
+        }
+        .data-label {
+            color: #64748b;
+            font-weight: 600;
+        }
+        .data-value {
+            color: #0f172a;
+            font-weight: bold;
+            text-align: right;
+        }
+        .hint-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #dc2626;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #7f1d1d;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-btn">← Zurück zur Hauptseite</a>
+
+    <div class="header">
+        <h1>🚨 NOTFALL & PANNENHILFE</h1>
+        <p>Direktwahl & wichtige Fahrzeugdaten</p>
+    </div>
+
+    <div class="card">
+        <h2>📞 Sofort-Notruf (Europaweit)</h2>
+        <a href="tel:112" class="call-btn">🚑 Europa-Notruf 112 (Unfall / Feuerwehr)</a>
+        <a href="tel:+49116117" class="call-btn secondary">🩺 Ärztlicher Bereitschaftsdienst 116 117</a>
+    </div>
+
+    <div class="card">
+        <h2>🛠️ Pannenhilfe & Schutzbrief</h2>
+        <a href="tel:+4989222222" class="call-btn green">🚗 ADAC Pannenhilfe (Ausland: +49 89 22 22 22)</a>
+        <a href="tel:+49HIER-SCHUTZBRIEF-NUMMER" class="call-btn secondary">🛡️ Kfz-/Wohnwagen-Schutzbrief anrufen</a>
+        <a href="tel:+49HIER-VERSICHERUNG-NUMMER" class="call-btn secondary">📄 Versicherung Schadenshotline</a>
+        <a href="tel:+49HIER-HAENDLER-NUMMER" class="call-btn secondary">🚐 Wohnwagen-Händler / Werkstatt</a>
+    </div>
+
+    <div class="card">
+        <h2>🪪 Daten für Pannenservice & Polizei</h2>
+        <div class="data-row">
+            <span class="data-label">Kennzeichen Wohnwagen:</span>
+            <span class="data-value">[VIE-XX 123]</span>
+        </div>
+        <div class="data-row">
+            <span class="data-label">Kennzeichen Zugfahrzeug:</span>
+            <span class="data-value">[VIE-YY 456]</span>
+        </div>
+        <div class="data-row">
+            <span class="data-label">Fahrgestellnummer (FIN):</span>
+            <span class="data-value">[FIN eintragen]</span>
+        </div>
+        <div class="data-row">
+            <span class="data-label">Versicherung Wohnwagen:</span>
+            <span class="data-value">[Gesellschaft + Nr.]</span>
+        </div>
+        <div class="data-row">
+            <span class="data-label">Schutzbrief- / Mitglieds-Nr.:</span>
+            <span class="data-value">[Mitgliedsnummer]</span>
+        </div>
+        <div class="data-row">
+            <span class="data-label">Auslandskrankenversicherung:</span>
+            <span class="data-value">[Gesellschaft + Notruf-Nr.]</span>
+        </div>
+        <div class="hint-box">
+            <strong>Wichtig bei Panne mit Gespann:</strong> Warnwesten anziehen, Warndreieck weit genug hinter dem Gespann aufstellen, alle Personen hinter die Leitplanke und bei Abschleppdienst sofort angeben: <em>„Gespann mit 7,20 m Wohnwagen“</em>!
+        </div>
+    </div>
+
+</body>
+</html>
