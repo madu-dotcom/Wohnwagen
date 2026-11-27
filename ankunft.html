@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Ankunft-Checkliste - Wohnwagen</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f4f8;
+            color: #1e293b;
+            margin: 0;
+            padding: 16px;
+            line-height: 1.5;
+        }
+        .back-btn {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #1e3a8a;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 12px;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 18px 16px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+        .header p {
+            margin: 4px 0 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .progress-card {
+            background: white;
+            padding: 12px 16px;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+            margin-bottom: 16px;
+            position: sticky;
+            top: 8px;
+            z-index: 10;
+            border: 1px solid #cbd5e1;
+        }
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 6px;
+        }
+        .progress-bar-bg {
+            width: 100%;
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #16a34a;
+            transition: width 0.25s ease;
+        }
+        .card {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+            margin-bottom: 16px;
+        }
+        .card h2 {
+            margin-top: 0;
+            font-size: 17px;
+            color: #1e3a8a;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+        }
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 10px 8px;
+            border-bottom: 1px solid #f1f5f9;
+            cursor: pointer;
+            user-select: none;
+            border-radius: 8px;
+            transition: background-color 0.1s;
+        }
+        .check-item:last-child {
+            border-bottom: none;
+        }
+        .check-item:active {
+            background-color: #f8fafc;
+        }
+        .check-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            margin-right: 12px;
+            margin-top: 2px;
+            accent-color: #16a34a;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .check-text {
+            display: flex;
+            flex-direction: column;
+        }
+        .check-title {
+            font-weight: 600;
+            font-size: 15px;
+            color: #0f172a;
+        }
+        .check-sub {
+            font-size: 13px;
+            color: #64748b;
+        }
+        .check-item.checked .check-title {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+        .check-item.checked .check-sub {
+            color: #cbd5e1;
+        }
+        .reset-btn {
+            display: block;
+            width: 100%;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 8px;
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-btn">← Zurück zur Hauptseite</a>
+
+    <div class="header">
+        <h1>🏕️ ANKUNFT-CHECKLISTE</h1>
+        <p>Schritt für Schritt entspannt aufbauen</p>
+    </div>
+
+    <div class="progress-card">
+        <div class="progress-text">
+            <span>Fortschritt</span>
+            <span id="progress-label">0 / 0 erledigt</span>
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>1. Parzelle, Abkoppeln & Mover</h2>
+        <label class="check-item">
+            <input type="checkbox" id="ank_1">
+            <div class="check-text">
+                <span class="check-title">Parzelle & Anschlüsse checken</span>
+                <span class="check-sub">Platz für 7,20 m + Vorzelt (5 × 3 m), Lage von Strom, Wasser & Abwasser prüfen</span>
+            </div>
+        </label>
+        <label class="check-item">
+            <input type="checkbox" id="ank_2">
+            <div class="check-text">
+                <span class="check-title">Mover an die Reifen schwenken</span>
+                <span class="check-sub">Natoknochen / Hauptschalter ein & Fernbedienung einschalten</span>
+            </div>
+        </label>
+        <label class="check-item">
+            <input type="checkbox" id="ank_3">
+            <div class="check-text">
+                <span class="check-title">Wohnwagen abkoppeln</span>
+                <span class="check-sub">Abreißseil & 13-pol. Stecker lösen, Stützrad runter, Kupplung öffnen</span>
+            </div>
+        </label>
+        <label class="check-item">
+            <input type="checkbox" id="ank_4">
+            <div class="check-text">
+                <span class="check-title">Auf Position movern & Deichselschloss</span>
+                <span class="check-sub">Sonnenstand/Wind beachten, Handbremse anziehen, Deichselschloss anbringen</span>
+            </div>
+        </label>
+    </div>
+
+    <div class="card">
+        <h2>2. Ausrichten & Stabilisieren</h2>
+        <label class="check-item">
+            <input type="checkbox" id="ank_5">
+            <div class="check-text">
+                <span class="check-title">Quer in die Waage bringen (Achse)</span>
+                <span class="check-sub">Wasserwaage auf Boden/Deichsel – tiefere Seite mit Mover auf Auffahrkeil fahren</span>
+            </div>
+        </label>
+        <label class="check-item">
+            <input type="checkbox" id="ank_6">
+            <div class="check-text">
+                <span class="check-title">Längs in die Waage bringen (Stützrad)</span>
+                <span class="check-sub">Über das Stützrad vorne exakt ausnivellieren</span>
+            </div>
+        </label>
+        <label class="check-item">
+            <input type="checkbox" id="ank_7">
+            <div class="check-text">
+                <span class="check-title">Kurbelstützen ausfahren & Mover abschwenken</span>
+                <span class="check-sub">Unterlegplatten drunter, nur stabilisieren (nicht hochheben!), Mover ab & Hauptschalter aus</span>
+            </div>
+        </label>
+    </div>
+
+    <div class="card">
+        <h2>3. Strom & Gas (DuoControl)</h2>
+        <label class="check-item">
+            <input type="checkbox" id="ank_8">
+            <div class="check-text">
+                <span class="check-title">230 V Landstrom anschließen</span>
+                <span class="check-sub">Kabeltrommel komplett abrollen! Erst am Wohnwagen, dann an der Säule einstecken</span>
+            </div>
+        </label>
+        <label class="check-item">
+            <input type="checkbox" id="ank_9">
+            <div class="check-text">
+                <span class="check-title">Kühlschrank auf 230 V umstellen</span>
+                <span class="check-sub">Von 12 V (Zugfahrzeug) auf Landstrom wechseln</span>
+            </div>
+        </label>
+        <label class="check-item">
+            <input type="checkbox" id="ank_10">
+            <div class="check-text">
+                <span class="check-title">Gas & DuoControl aktivieren</span>
+                <span class="check-sub">Beide Gasflaschen aufdrehen, grüne Crash-Sensoren drücken & Betriebsflasche wählen</span>
+            </div>
+        </label>
+    </div>
+
+    <div class="card">
+        <h2>4. Wasser & Abwasser</h2>
+        <label class="check-item">
+            <input type="checkbox" id="ank_11">
+            <div class="check-text">
+                <span class="check-title">Frischwasser (Kurztrip vs. langer Aufenthalt)</span>
+                <span class="check-sub">Tank füllen ODER Zulaufsystem direkt an den Platz-Wasserhahn anschließen</span>
+            </div>
+        </label>
+        <label class="check-item">
+            <input type="checkbox" id="ank_12">
+            <div class="check-text">
+                <span class="check-title">Abwasser (Abwassertaxi vs. Abwassersystem)</span>
+                <span class="check-sub">Abwassertaxi unterstellen ODER Abwasserschlauch zum Platz-Abfluss verlegen</span>
+            </div>
+        </label>
+        <label class="check-item">
+            <input type="checkbox" id="ank_13">
+            <div class="check-text">
+                <span class="check-title">Wasserpumpe ein & Leitungen entlüften</span>
+                <span class="check-sub">Hähne (warm & kalt) kurz öffnen bis Wasser blasenfrei läuft – danach erst Boiler einschalten!</span>
+            </div>
+        </label>
+        <label class="check-item">
+            <input type="checkbox" id="ank_14">
+            <div class="check-text">
+                <span class="check-title">Toilette einsatzbereit machen</span>
+                <span class="check-sub">Sanitärzusatz & etwas Wasser in Kassette, Spülwassertank prüfen</span>
+            </div>
+        </label>
+    </div>
+
+    <div class="card">
+        <h2>5. Außenbereich, Vorzelt & Innenraum</h2>
+        <label class="check-item">
+            <input type="checkbox" id="ank_15">
+            <div class="check-text">
+                <span class="check-title">Trittstufe & Vorzelt / Markise</span>
+                <span class="check-sub">Trittstufe sicher platzieren, Vorzeltteppich auslegen, Vorzelt (5 × 3 m) aufbauen & abspannen</span>
+            </div>
+        </label>
+        <label class="check-item">
+            <input type="checkbox" id="ank_16">
+            <div class="check-text">
+                <span class="check-title">Transportsicherungen innen lösen</span>
+                <span class="check-sub">Schränke & Schubladen entriegeln, TV-Halterung lösen, Dachluken auf Lüftung</span>
+            </div>
+        </label>
+        <label class="check-item">
+            <input type="checkbox" id="ank_17">
+            <div class="check-text">
+                <span class="check-title">Platz-Check mit den Kindern</span>
+                <span class="check-sub">Weg zum Waschhaus, Spielplatz und unsere Parzellennummer zeigen</span>
+            </div>
+        </label>
+    </div>
+
+    <button class="reset-btn" onclick="resetChecklist()">🔄 Alle Häkchen für nächsten Urlaub zurücksetzen</button>
+
+    <script>
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const progressLabel = document.getElementById('progress-label');
+        const progressFill = document.getElementById('progress-fill');
+
+        function updateProgress() {
+            const total = checkboxes.length;
+            let checkedCount = 0;
+
+            checkboxes.forEach(cb => {
+                const parent = cb.closest('.check-item');
+                if (cb.checked) {
+                    checkedCount++;
+                    parent.classList.add('checked');
+                } else {
+                    parent.classList.remove('checked');
+                }
+            });
+
+            progressLabel.textContent = `${checkedCount} / ${total} erledigt`;
+            const percent = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+            progressFill.style.width = percent + '%';
+        }
+
+        // Gespeicherte Häkchen beim Laden wiederherstellen
+        checkboxes.forEach(cb => {
+            const saved = localStorage.getItem(cb.id);
+            if (saved === 'true') {
+                cb.checked = true;
+            }
+            cb.addEventListener('change', () => {
+                localStorage.setItem(cb.id, cb.checked);
+                updateProgress();
+            });
+        });
+
+        function resetChecklist() {
+            if (confirm('Möchtest du wirklich alle Häkchen der Ankunft-Checkliste zurücksetzen?')) {
+                checkboxes.forEach(cb => {
+                    cb.checked = false;
+                    localStorage.removeItem(cb.id);
+                });
+                updateProgress();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        updateProgress();
+    </script>
+
+</body>
+</html>
